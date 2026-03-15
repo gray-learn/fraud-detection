@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'idea'
+}
+
+ext {
+    kafkaVersion           = '4.2.0'
+    confluentVersion       = '8.1.0'
+    avroVersion            = '1.12.1'
+    javalinVersion         = '6.7.0'
+    micrometerVersion      = '1.16.0'
+    slf4jVersion           = '2.0.17'
+    logbackVersion         = '1.5.18'
+    testcontainersVersion  = '1.21.4'
+    junitVersion           = '5.12.1'
+    assertjVersion         = '3.27.3'
+    jacksonVersion         = '2.18.3'
+}
+
+allprojects {
+    group = 'com.frauddetection'
+    version = '1.0.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+        maven {
+            url 'https://packages.confluent.io/maven/'
+        }
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Force Apache kafka-clients version to avoid Confluent's -ccs variant overriding it
+    configurations.all {
+        resolutionStrategy {
+            force "org.apache.kafka:kafka-clients:${kafkaVersion}"
+        }
+    }
+
+    dependencies {
+        implementation "org.slf4j:slf4j-api:${slf4jVersion}"
+        runtimeOnly "ch.qos.logback:logback-classic:${logbackVersion}"
+
+        testImplementation platform("org.junit:junit-bom:${junitVersion}")
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testImplementation "org.assertj:assertj-core:${assertjVersion}"
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+}

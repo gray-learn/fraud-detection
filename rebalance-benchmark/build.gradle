@@ -1,0 +1,16 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+application {
+    mainClass = 'com.frauddetection.benchmark.RebalanceBenchmarkApp'
+}
+
+dependencies {
+    implementation project(':common')
+    implementation "org.apache.kafka:kafka-clients:${kafkaVersion}"
+    implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+
+    testImplementation "org.testcontainers:kafka:${testcontainersVersion}"
+}

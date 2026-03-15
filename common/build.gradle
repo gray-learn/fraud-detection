@@ -1,0 +1,11 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api project(':avro-schemas')
+    api "org.apache.kafka:kafka-clients:${kafkaVersion}"
+    api "io.confluent:kafka-avro-serializer:${confluentVersion}"
+    api "io.confluent:kafka-streams-avro-serde:${confluentVersion}"
+    api "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+}

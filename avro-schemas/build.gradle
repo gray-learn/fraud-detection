@@ -1,0 +1,36 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api "org.apache.avro:avro:${avroVersion}"
+}
+
+def avroSrcDir = file("src/main/avro")
+def avroGenDir = file("${layout.buildDirectory.get()}/generated-avro-java")
+
+sourceSets.main.java.srcDirs += avroGenDir
+
+configurations {
+    avroCompiler
+}
+
+dependencies {
+    avroCompiler("org.apache.avro:avro-tools:${avroVersion}") {
+        exclude group: 'org.apache.avro', module: 'trevni-avro'
+        exclude group: 'org.apache.avro', module: 'trevni-core'
+    }
+}
+
+tasks.register('generateAvro', JavaExec) {
+    classpath = configurations.avroCompiler
+    mainClass = 'org.apache.avro.tool.Main'
+    args = ['compile', 'schema', avroSrcDir.absolutePath, avroGenDir.absolutePath]
+    inputs.dir(avroSrcDir)
+    outputs.dir(avroGenDir)
+    doFirst { avroGenDir.mkdirs() }
+}
+
+tasks.named('compileJava') {
+    dependsOn 'generateAvro'
+}

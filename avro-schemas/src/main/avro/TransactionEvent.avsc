@@ -1,0 +1,21 @@
+{
+  "namespace": "com.frauddetection.avro",
+  "type": "record",
+  "name": "TransactionEvent",
+  "fields": [
+    {"name": "transactionId", "type": "string"},
+    {"name": "cardId",        "type": "string"},
+    {"name": "customerId",    "type": "string"},
+    {"name": "amount",        "type": "double"},
+    {"name": "currency",      "type": "string", "default": "USD"},
+    {"name": "merchantId",    "type": "string"},
+    {"name": "merchantName",  "type": "string"},
+    {"name": "merchantCategory", "type": "string"},
+    {"name": "latitude",      "type": "double"},
+    {"name": "longitude",     "type": "double"},
+    {"name": "timestamp",     "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "channel",       "type": {"type": "enum", "name": "Channel",
+                                        "symbols": ["ONLINE", "POS", "ATM", "MOBILE"]}},
+    {"name": "country",       "type": "string"}
+  ]
+}

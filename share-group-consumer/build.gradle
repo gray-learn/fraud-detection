@@ -1,0 +1,17 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+application {
+    mainClass = 'com.frauddetection.sharegroup.ShareGroupRetryApp'
+}
+
+dependencies {
+    implementation project(':common')
+    implementation "org.apache.kafka:kafka-clients:${kafkaVersion}"
+    implementation "io.confluent:kafka-avro-serializer:${confluentVersion}"
+    implementation "io.micrometer:micrometer-registry-prometheus:${micrometerVersion}"
+
+    testImplementation "org.testcontainers:kafka:${testcontainersVersion}"
+}

@@ -1,0 +1,19 @@
+{
+  "namespace": "com.frauddetection.avro",
+  "type": "record",
+  "name": "FraudScore",
+  "fields": [
+    {"name": "cardId",                "type": "string"},
+    {"name": "velocityCount",         "type": "int"},
+    {"name": "velocityScore",         "type": "double"},
+    {"name": "amountAnomalyScore",    "type": "double"},
+    {"name": "geoAnomalyScore",       "type": "double"},
+    {"name": "compositeScore",        "type": "double"},
+    {"name": "windowStartMs",         "type": "long"},
+    {"name": "windowEndMs",           "type": "long"},
+    {"name": "lastTransactionId",     "type": "string"},
+    {"name": "lastLatitude",          "type": "double"},
+    {"name": "lastLongitude",         "type": "double"},
+    {"name": "lastTimestamp",         "type": "long", "logicalType": "timestamp-millis"}
+  ]
+}

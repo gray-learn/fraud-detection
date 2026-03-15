@@ -1,0 +1,19 @@
+{
+  "namespace": "com.frauddetection.avro",
+  "type": "record",
+  "name": "CustomerProfile",
+  "fields": [
+    {"name": "customerId",      "type": "string"},
+    {"name": "cardId",          "type": "string"},
+    {"name": "name",            "type": "string"},
+    {"name": "email",           "type": "string"},
+    {"name": "homeLatitude",    "type": "double"},
+    {"name": "homeLongitude",   "type": "double"},
+    {"name": "homeCountry",     "type": "string"},
+    {"name": "averageAmount",   "type": "double"},
+    {"name": "maxAmount",       "type": "double"},
+    {"name": "riskTier",        "type": {"type": "enum", "name": "RiskTier",
+                                          "symbols": ["LOW", "MEDIUM", "HIGH"]}},
+    {"name": "createdAt",       "type": "long", "logicalType": "timestamp-millis"}
+  ]
+}

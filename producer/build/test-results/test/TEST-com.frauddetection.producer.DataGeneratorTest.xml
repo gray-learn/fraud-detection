@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frauddetection.producer.DataGeneratorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-03-15T16:54:23" hostname="MSIG" time="0.527">
+  <properties/>
+  <testcase name="geoAnomalyProducesDistantTransaction()" classname="com.frauddetection.producer.DataGeneratorTest" time="0.502"/>
+  <testcase name="velocityBurstTransactionsAreNearEachOther()" classname="com.frauddetection.producer.DataGeneratorTest" time="0.002"/>
+  <testcase name="largeAmountExceedsThreshold()" classname="com.frauddetection.producer.DataGeneratorTest" time="0.001"/>
+  <testcase name="customerProfileHasValidFields()" classname="com.frauddetection.producer.DataGeneratorTest" time="0.006"/>
+  <testcase name="normalTransactionHasValidFields()" classname="com.frauddetection.producer.DataGeneratorTest" time="0.001"/>
+  <testcase name="getCardCountReturns50()" classname="com.frauddetection.producer.DataGeneratorTest" time="0.001"/>
+  <testcase name="velocityBurstReturnsSameCardId()" classname="com.frauddetection.producer.DataGeneratorTest" time="0.009"/>
+  <system-out><![CDATA[00:54:23.961 [Test worker] WARN  org.apache.avro.Schema - Ignored the com.frauddetection.avro.TransactionEvent.timestamp.logicalType property ("timestamp-millis"). It should probably be nested inside the "type" for the field.
+00:54:24.080 [Test worker] WARN  org.apache.avro.Schema - Ignored the com.frauddetection.avro.CustomerProfile.createdAt.logicalType property ("timestamp-millis"). It should probably be nested inside the "type" for the field.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

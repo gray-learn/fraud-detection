@@ -1,0 +1,8 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api "io.micrometer:micrometer-core:${micrometerVersion}"
+    api "io.micrometer:micrometer-registry-prometheus:${micrometerVersion}"
+}

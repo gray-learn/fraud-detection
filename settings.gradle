@@ -1,0 +1,9 @@
+rootProject.name = 'fraud-detection'
+
+include 'avro-schemas'
+include 'common'
+include 'producer'
+include 'streams-app'
+include 'share-group-consumer'
+include 'rebalance-benchmark'
+include 'monitoring'

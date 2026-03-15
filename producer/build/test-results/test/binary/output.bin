@@ -1,0 +1,2 @@
+ã00:54:23.961 [Test worker] WARN  org.apache.avro.Schema - Ignored the com.frauddetection.avro.TransactionEvent.timestamp.logicalType property ("timestamp-millis"). It should probably be nested inside the "type" for the field.
+â00:54:24.080 [Test worker] WARN  org.apache.avro.Schema - Ignored the com.frauddetection.avro.CustomerProfile.createdAt.logicalType property ("timestamp-millis"). It should probably be nested inside the "type" for the field.

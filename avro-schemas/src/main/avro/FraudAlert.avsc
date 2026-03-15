@@ -1,0 +1,21 @@
+{
+  "namespace": "com.frauddetection.avro",
+  "type": "record",
+  "name": "FraudAlert",
+  "fields": [
+    {"name": "alertId",         "type": "string"},
+    {"name": "transactionId",   "type": "string"},
+    {"name": "cardId",          "type": "string"},
+    {"name": "customerId",      "type": "string"},
+    {"name": "amount",          "type": "double"},
+    {"name": "fraudScore",      "type": "double"},
+    {"name": "riskLevel",       "type": {"type": "enum", "name": "RiskLevel",
+                                          "symbols": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]}},
+    {"name": "reasons",         "type": {"type": "array", "items": "string"}},
+    {"name": "transactionTimestamp", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "detectedAt",      "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "merchantName",    "type": "string"},
+    {"name": "latitude",        "type": "double"},
+    {"name": "longitude",       "type": "double"}
+  ]
+}
